@@ -127,7 +127,26 @@ Official Club Match Centre<br>
 <script>
 // Add confirmed fixtures and results here as they become available.
 const fixtures = [];
-const results = [];
+
+const results = [
+  {
+    date: "22 Nov 2026",
+    venue: "Cassandra Grounds",
+    home: "RAIDERS FC",
+    away: "BIG FIVE FC",
+    score: "4–2",
+    scorers: "RAIDERS: ODUMA 37' (PEN), MESSI 60', 65', 83' | BIG FIVE: KANDY 27', STEVE 34'"
+  },
+  {
+    date: "22 Nov 2026",
+    venue: "Parklands",
+    home: "RAIDERS FC",
+    away: "PHANTOM FC",
+    score: "4–1",
+    scorers: "RAIDERS: ERNEST 47', 63', NYANDIEKA 51' (PEN), BRIGHTON 83' | PHANTOM: ONANA 54' (PEN)"
+  }
+];
+
 
 function showTab(id,button){
 document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
