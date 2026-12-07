@@ -1,180 +1,259 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIDERS FC | Match Centre</title>
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Official RAIDERS FC website">
+<title>RAIDERS FC | Official Club Website</title>
 <style>
+:root {
+--bg:#080b09;
+--panel:#111713;
+--gold:#e7bd55;
+--text:#f7f7f2;
+--muted:#a8afa8;
+--line:#29332b;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090b0b;color:#fff;font-family:Arial,sans-serif}
-header{background:#111715;padding:22px 16px;border-bottom:2px solid #d6ad45}
-.top{display:flex;align-items:center;gap:13px}
-.crest{width:65px;height:65px;border:2px solid #d6ad45;border-radius:50%;display:grid;place-items:center;color:#e5bd56;font-weight:bold;text-align:center;font-size:12px}
-h1{font-size:25px;color:#e7bd55}
-.sub{color:#aaa;margin-top:5px;font-size:13px}
-.hero{text-align:center;padding:38px 15px;background:linear-gradient(135deg,#18231d,#080b09)}
-.hero h2{font-size:29px;color:#e7bd55;margin-bottom:12px}
-.hero p{color:#ccc;line-height:1.6}
-.tag{display:inline-block;margin-top:18px;padding:9px 17px;border:1px solid #cda847;border-radius:20px;color:#e7bd55;font-size:12px}
-nav{display:flex;overflow-x:auto;background:#151a17;border-bottom:1px solid #333}
-nav button{flex:1;min-width:90px;background:none;border:0;color:#bbb;padding:16px 10px;font-weight:bold}
-nav button.active{color:#e7bd55;border-bottom:3px solid #e7bd55}
-main{max-width:850px;margin:auto;padding:22px 15px}
-.section-title{color:#e7bd55;font-size:21px;margin-bottom:17px}
-.panel{background:#151a17;border:1px solid #303830;border-radius:12px;padding:18px;margin-bottom:15px}
-.panel h3{margin-bottom:12px}
-.muted{color:#aaa;line-height:1.6}
-.match{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.team{text-align:center;flex:1;font-weight:bold}
-.vs{color:#e7bd55;font-weight:bold}
-.score{font-size:24px;color:#e7bd55;font-weight:bold}
-.empty{text-align:center;padding:30px 15px;color:#aaa;line-height:1.7}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:12px 7px;text-align:center;border-bottom:1px solid #343a35}
-th{color:#e7bd55}
-td:first-child{text-align:left}
-footer{text-align:center;background:#111715;padding:25px 15px;color:#999;font-size:13px;line-height:1.8;border-top:1px solid #333}
-.gold{color:#e7bd55}
-.hidden{display:none}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{
+position:sticky;top:0;z-index:20;
+background:#080b09;
+border-bottom:1px solid var(--line);
+}
+.topbar{
+min-height:76px;display:flex;
+align-items:center;justify-content:space-between;
+gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
+.crest{
+width:48px;height:48px;border:2px solid var(--gold);
+border-radius:50%;display:grid;place-items:center;
+color:var(--gold);font-size:10px;text-align:center;
+}
+.brand small{display:block;color:var(--muted);font-size:10px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:12px;font-weight:bold;color:#ddd}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:9px}
+.hero{
+min-height:500px;display:flex;align-items:center;
+background:radial-gradient(ellipse at 80% 40%,#29452b,transparent 45%),linear-gradient(120deg,#101912,#080b09);
+border-bottom:1px solid var(--line);
+}
+.hero-content{padding:75px 0;max-width:680px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,78px);line-height:1.05;margin:20px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#c0c8c0;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+display:inline-block;padding:12px 20px;
+border:1px solid var(--gold);border-radius:5px;
+font-weight:bold;font-size:13px;
+}
+.primary{background:var(--gold);color:#111}
+.secondary{color:var(--gold)}
+section{padding:65px 0}
+.section-head{margin-bottom:25px}
+.section-head h2{font-size:32px}
+.section-head p{color:var(--muted);font-size:13px}
+.gold-line{width:48px;height:3px;background:var(--gold);margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:9px;padding:22px;
+}
+.card h3{margin:10px 0}
+.card p{color:var(--muted);font-size:13px}
+.tag{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:bold}
+.notice{
+border:1px dashed #53614f;border-radius:8px;
+padding:25px;text-align:center;color:var(--muted);
+background:#0d130e;
+}
+.notice strong{display:block;color:var(--gold);margin-bottom:5px}
+.club-band{
+background:linear-gradient(100deg,#18251a,#101611);
+border-block:1px solid var(--line);padding:30px 0;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:15px}
+.stat strong{display:block;font-size:32px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0c110d;padding:20px;flex-direction:column}
+nav.open{display:flex}
+.menu{display:block}
+.grid,.contact-grid{grid-template-columns:1fr}
+.hero{min-height:430px}
+.stats{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
-
 <header>
-<div class="top">
-<img class="crest" src="raiders-fc-logo-transparent.png" alt="RAIDERS FC Logo">
-<div>
-<h1>RAIDERS FC</h1>
-<p class="sub">OFFICIAL CLUB MATCH CENTRE</p>
-</div>
+<div class="wrap topbar">
+<a class="brand" href="#home">
+<div class="crest">RAIDERS<br>FC</div>
+<div>RAIDERS FC<small>OFFICIAL CLUB WEBSITE</small></div>
+</a>
+<button class="menu" id="menuBtn">MENU ☰</button>
+<nav id="mainNav">
+<a href="#home">HOME</a>
+<a href="#matches">MATCH CENTRE</a>
+<a href="#team">THE CLUB</a>
+<a href="#table">LEAGUE</a>
+<a href="#news">NEWS</a>
+<a href="#contact">CONTACT</a>
+</nav>
 </div>
 </header>
 
-<section class="hero">
-<h2>ONE TEAM. ONE DREAM.</h2>
-<p>Welcome to the official RAIDERS FC Match Centre.<br>
-Follow our fixtures, results and team updates.</p>
-<span class="tag">KENYATTA UNIVERSITY FOOTBALL</span>
-</section>
-
-<nav>
-<button class="active" onclick="showTab('home',this)">HOME</button>
-<button onclick="showTab('fixtures',this)">FIXTURES</button>
-<button onclick="showTab('results',this)">RESULTS</button>
-<button onclick="showTab('table',this)">STANDINGS</button>
-<button onclick="showTab('about',this)">ABOUT</button>
-</nav>
-
 <main>
-<section id="home">
-<h2 class="section-title">WELCOME, RAIDERS FAMILY!</h2>
-<div class="panel">
-<h3 class="gold">Our Football. Our Pride.</h3>
-<p class="muted">This is the home of RAIDERS FC supporters. Find our match schedule, follow completed matches and stay connected with the team.</p>
+<section class="hero" id="home">
+<div class="wrap hero-content">
+<div class="eyebrow">ONE CLUB. ONE IDENTITY. ONE MISSION.</div>
+<h1>THIS IS<br><span>RAIDERS FC.</span></h1>
+<p>Welcome to the official home of RAIDERS FC. Follow our team, match updates, club news and journey through the 2026 season.</p>
+<div class="actions">
+<a class="btn primary" href="#matches">VIEW MATCH CENTRE</a>
+<a class="btn secondary" href="#team">DISCOVER THE CLUB</a>
 </div>
-<div class="panel">
-<h3>⚽ Next Match</h3>
-<div class="empty">Upcoming match details will be published here.</div>
-</div>
-<div class="panel">
-<h3>🏆 Latest Result</h3>
-<div class="empty">Match results will appear here after games are completed.</div>
 </div>
 </section>
 
-<section id="fixtures" class="hidden">
-<h2 class="section-title">UPCOMING FIXTURES</h2>
-<div id="fixtureList"></div>
-</section>
-
-<section id="results" class="hidden">
-<h2 class="section-title">FULL-TIME RESULTS</h2>
-<div id="resultList"></div>
-</section>
-
-<section id="table" class="hidden">
-<h2 class="section-title">LEAGUE STANDINGS</h2>
-<div class="panel">
-<p class="muted">Official league standings will be added when the verified league table is available.</p>
+<section id="matches">
+<div class="wrap">
+<div class="section-head">
+<div class="gold-line"></div>
+<h2>MATCH CENTRE</h2>
+<p>Fixtures, results and match-day updates</p>
+</div>
+<div class="notice">
+<strong>Fixtures and results coming soon</strong>
+Official match information will appear here once added by the club.
+</div>
 </div>
 </section>
 
-<section id="about" class="hidden">
-<h2 class="section-title">ABOUT RAIDERS FC</h2>
-<div class="panel">
-<h3 class="gold">RAIDERS FOOTBALL CLUB</h3>
-<p class="muted">A football team representing passion, teamwork, discipline and determination at Kenyatta University.</p>
-<br>
-<p><strong>Club:</strong> RAIDERS FC</p>
-<p><strong>Competition:</strong> Kenyatta University Premier League</p>
-<p><strong>Website:</strong> Official Match Centre</p>
+<div class="club-band">
+<div class="wrap stats">
+<div class="stat"><strong>2026</strong><span>Current season</span></div>
+<div class="stat"><strong>RAIDERS</strong><span>Our team</span></div>
+<div class="stat"><strong>ONE</strong><span>One club</span></div>
 </div>
-<div class="panel">
-<h3>OUR MOTTO</h3>
-<p class="gold">ONE TEAM. ONE DREAM. RAIDERS FOREVER!</p>
+</div>
+
+<section id="team">
+<div class="wrap">
+<div class="section-head">
+<div class="gold-line"></div>
+<h2>THE CLUB</h2>
+<p>Our identity, our people, our ambition</p>
+</div>
+<div class="grid">
+<div class="card">
+<span class="tag">OUR TEAM</span>
+<h3>RAIDERS FC</h3>
+<p>A football club built on teamwork, discipline and determination.</p>
+</div>
+<div class="card">
+<span class="tag">OUR SQUAD</span>
+<h3>Meet the players</h3>
+<p>Player profiles, squad numbers and statistics will appear here.</p>
+</div>
+<div class="card">
+<span class="tag">OUR JOURNEY</span>
+<h3>2026 Season</h3>
+<p>Follow our progress throughout the football season.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="table">
+<div class="wrap">
+<div class="section-head">
+<div class="gold-line"></div>
+<h2>LEAGUE TABLE</h2>
+<p>Competition standings</p>
+</div>
+<div class="notice">
+<strong>Standings coming soon</strong>
+The league table will appear here when competition records are available.
+</div>
+</div>
+</section>
+
+<section id="news">
+<div class="wrap">
+<div class="section-head">
+<div class="gold-line"></div>
+<h2>CLUB NEWS</h2>
+<p>Latest announcements from RAIDERS FC</p>
+</div>
+<div class="notice">
+<strong>Club news coming soon</strong>
+Official announcements and team updates will appear here.
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="section-head">
+<div class="gold-line"></div>
+<h2>GET IN TOUCH</h2>
+<p>Contact and support the club</p>
+</div>
+<div class="contact-grid">
+<div class="card">
+<span class="tag">RAIDERS FC</span>
+<h3>Stay connected</h3>
+<p>For club enquiries, player registration and official updates, contact the club through its verified communication channels.</p>
+</div>
+<div class="card">
+<span class="tag">SUPPORT THE TEAM</span>
+<h3>Follow our journey</h3>
+<p>Check back for fixtures, results, announcements and other official club information.</p>
+</div>
+</div>
 </div>
 </section>
 </main>
 
 <footer>
-<strong class="gold">RAIDERS FC</strong><br>
-Official Club Match Centre<br>
-© 2026 RAIDERS FC. All Rights Reserved.
+<div class="wrap footer-inner">
+<span>© 2026 RAIDERS FC. All rights reserved.</span>
+<span>Official Club Website</span>
+</div>
 </footer>
 
 <script>
-// Add confirmed fixtures and results here as they become available.
-const fixtures = [];
-
-const results = [
-  {
-    date: "22 Nov 2026",
-    venue: "Cassandra Grounds",
-    home: "RAIDERS FC",
-    away: "BIG FIVE FC",
-    score: "4–2",
-    scorers: "RAIDERS: ODUMA 37' (PEN), MESSI 60', 65', 83' | BIG FIVE: KANDY 27', STEVE 34'"
-  },
-  {
-    date: "22 Nov 2026",
-    venue: "Parklands",
-    home: "RAIDERS FC",
-    away: "PHANTOM FC",
-    score: "4–1",
-    scorers: "RAIDERS: ERNEST 47', 63', NYANDIEKA 51' (PEN), BRIGHTON 83' | PHANTOM: ONANA 54' (PEN)"
-  }
-];
-
-
-function showTab(id,button){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-}
-
-function renderMatches(items,target,isResult){
-const container=document.getElementById(target);
-if(!items.length){
-container.innerHTML='<div class="panel empty">No '+(isResult?'results':'fixtures')+' have been published yet.<br>Check back for official RAIDERS FC updates.</div>';
-return;
-}
-container.innerHTML=items.map(m=>`
-<div class="panel">
-<p class="muted">${m.date||''} ${m.venue?' • '+m.venue:''}</p>
-<br>
-<div class="match">
-<div class="team">${m.home}</div>
-<div class="vs">${isResult?'<span class="score">'+m.score+'</span>':'VS'}</div>
-<div class="team">${m.away}</div>
-</div>
-${!isResult?'<p class="muted" style="text-align:center;margin-top:12px">'+(m.time||'Time to be confirmed')+'</p>':''}
-</div>`).join('');
-}
-renderMatches(fixtures,'fixtureList',false);
-renderMatches(results,'resultList',true);
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>{
+nav.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(link=>{
+link.addEventListener('click',()=>{
+nav.classList.remove('open');
+});
+});
 </script>
 </body>
 </html>
